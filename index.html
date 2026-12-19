@@ -1,0 +1,896 @@
+<!doctype html>
+<html lang="es-AR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Nexo · Negocios Tecnológicos</title>
+<style>
+/* CSS local para que el mismo archivo funcione sin conexión ni compilación. */
+:root{color-scheme:dark;--bg:#101311;--panel:#191d1a;--raised:#202521;--line:#323933;--text:#eff3ec;--soft:#b4bcb4;--muted:#9ba69d;--mint:#a3edbf;--mintbg:#273d30;--violet:#c3a5fa;--violetbg:#322a40;--amber:#f1bc82;--amberbg:#3b3026;--bad:#ffa8a7;--badbg:#402c2d;--track:#343b35;--shadow:0 14px 32px #0002}
+[data-theme=light]{color-scheme:light;--bg:#f4f6f1;--panel:#fff;--raised:#eef1eb;--line:#d2dbcf;--text:#18261c;--soft:#415447;--muted:#526459;--mint:#236c43;--mintbg:#d9eddd;--violet:#6c459d;--violetbg:#eee6fa;--amber:#93581d;--amberbg:#f8e9d8;--bad:#9c3841;--badbg:#fbe6e5;--track:#dee6db;--shadow:0 12px 30px #1b412a0d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.52 "Segoe UI",Arial,sans-serif}button,input,select,textarea{font:inherit}button,select,summary{cursor:pointer}button{color:inherit;background:none;border:0}button:focus-visible,a:focus-visible,summary:focus-visible,textarea:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--mint);outline-offset:3px}button:disabled{opacity:.45;cursor:default}[hidden]{display:none!important}h1,h2,h3,h4,p{margin:0}h1,h2,h3,h4{line-height:1.16}h1{font-size:clamp(32px,4vw,47px);letter-spacing:-.055em;font-weight:650}h2{font-size:24px;letter-spacing:-.04em;font-weight:650}h3{font-size:19px;letter-spacing:-.025em}.icon{width:19px;height:19px;flex:none;display:inline-block;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.shell{max-width:1312px;padding:0 clamp(18px,4vw,64px);margin:auto}.mast{border-bottom:1px solid var(--line);background:var(--bg)}.mastrow,.brand,.nav,.tools,.hrow,.pair,.btn,.crumb,.chip,.jump,.tag,.foot,.sect,.label,.unithead{display:flex;align-items:center}.mastrow{min-height:76px;gap:32px}.brand{gap:9px;font-size:26px;letter-spacing:-1.5px;font-weight:750;padding:0}.brand svg{width:33px;height:35px;color:var(--mint)}.nav{gap:4px;flex:1}.nav button{padding:9px 13px;font-size:14px;color:var(--soft);border-radius:8px;font-weight:550}.nav button:hover,.ghost:hover,.mini:hover{background:var(--raised)}.nav button.active{background:var(--mintbg);color:var(--mint)}.tools,.pair,.hrow{gap:10px}.tools{margin-left:auto}.chip{gap:6px;font-size:12px;font-weight:600;border-radius:20px;color:var(--amber);background:var(--amberbg);padding:6px 10px}.chip .icon{width:15px;height:15px}.mini{height:36px;width:36px;border:1px solid var(--line);border-radius:9px;display:grid;place-items:center}.intro{margin:33px 0 24px}.crumb,.label,.mono,.tag,.num,.unitlevel,.smallcap{font-family:Consolas,"Courier New",monospace}.crumb,.label,.smallcap{gap:8px;font-weight:600;font-size:11px;letter-spacing:1.4px;text-transform:uppercase}.crumb{color:var(--muted);margin-bottom:9px}.crumb b{color:var(--mint)}.crumb i{width:15px;height:1px;background:var(--muted)}.intro p,.sub{color:var(--soft);margin-top:8px}.overview{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(270px,1fr);gap:18px}.panel,.hero,.shortcut,.unit,.question,.bankitem{border:1px solid var(--line);border-radius:16px;background:var(--panel)}.panel,.question{padding:25px}.hero{position:relative;isolation:isolate;overflow:hidden;padding:29px 30px 28px;background:#192d21;border-color:#385440;color:#eff9ed;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:270px}.hero .label{color:#b4e8bf;position:relative}.signal{width:7px;height:7px;border-radius:50%;background:#a3edbf;box-shadow:0 0 0 4px #94e3b515}.hero h2{font-size:clamp(32px,3vw,44px);letter-spacing:-.055em;margin:16px 0 8px}.hero p{position:relative;color:#c5d7c7;max-width:53%;font-size:14px}.hero .btn{margin-top:24px}.hero h2,.hero .btn,.hero .label{z-index:1}.hero canvas{position:absolute;right:0;top:0;width:46%;height:100%;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 13%)}.btn{justify-content:center;gap:9px;font-size:14px;line-height:1.3;font-weight:650;padding:11px 16px;border-radius:8px;min-height:41px}.primary{background:#a4efbd;color:#112b1b}.primary:hover{background:#c2f8d3}.ghost{border:1px solid var(--line);background:var(--panel)}.btn .icon{width:16px;height:16px}.spread,.sect,.foot{justify-content:space-between}.sect{margin:29px 0 14px;gap:12px}.sect h2{font-size:23px}.tag{font-size:11px;gap:5px;color:var(--soft);white-space:nowrap}.progressbox{display:flex;flex-direction:column;justify-content:space-between}.progressbox h2{font-size:20px}.progressbody{display:flex;align-items:center;justify-content:space-around;gap:16px;margin:20px 0}.ring{width:106px;aspect-ratio:1;flex:none;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--mint) var(--pct),var(--track) 0)}.ring>div{width:87%;height:87%;display:grid;align-content:center;text-align:center;border-radius:50%;background:var(--panel)}.ring strong{font-size:28px;line-height:1.1;letter-spacing:-1.5px}.ring small{font-size:11px;color:var(--muted)}.legend{display:grid;gap:8px;flex:1;max-width:177px}.legend div{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--soft)}.legend b{margin-left:auto;color:var(--text);font:600 13px Consolas,monospace}.dot{width:7px;height:7px;display:inline-block;background:var(--muted);border-radius:50%}.progressfoot{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:11px;display:flex;align-items:center;gap:7px}.progressfoot .icon{width:15px;height:15px}.shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:18px}.shortcut{width:100%;padding:20px 22px;text-align:left;display:flex;align-items:center;gap:16px}.shortcut:hover,.unit:hover,.bankitem:hover{border-color:var(--muted)}.tileicon{width:52px;height:52px;display:grid;place-items:center;border-radius:13px;flex:none}.tileicon .icon{width:27px;height:27px}.purple{color:var(--violet);background:var(--violetbg)}.orange{color:var(--amber);background:var(--amberbg)}.green{color:var(--mint);background:var(--mintbg)}.shortcut strong{font-size:19px;letter-spacing:-.4px;display:block}.shortcut small{display:block;color:var(--soft);font-size:13px}.jump{margin-left:auto;color:var(--muted)}.units{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.unit{text-align:left;padding:17px 19px;display:flex;flex-direction:column;min-height:135px}.unithead{gap:8px;color:var(--muted);font:11px Consolas,monospace}.unithead .icon{color:var(--mint);width:15px;height:15px}.unit strong{font-size:16px;margin:10px 0 auto;line-height:1.25;letter-spacing:-.3px}.bar{height:5px;background:var(--track);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--mint);border-radius:4px}.unit .bar{width:100%;margin:13px 0 5px}.unitlevel{font-size:10px;color:var(--muted)}.foot{border-top:1px solid var(--line);margin:30px 0 18px;padding-top:16px;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:12px}.foot button,.link{font-size:13px;color:var(--mint);padding:4px}.foot .pair{flex-wrap:wrap}.foot .icon{width:14px;height:14px}
+.formrow,.grades,.actions,.tags{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.formrow{margin:16px 0 24px}.field{display:grid;gap:7px;margin:16px 0;font-size:14px;font-weight:600}.field select,select,textarea{color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px}input{accent-color:#61ac7c}.choices{border:0;padding:0;margin:18px 0}.choices legend{font-weight:600;margin-bottom:9px}.choices label{display:inline-flex;gap:5px;align-items:center;margin:0 6px 6px 0;background:var(--raised);border:1px solid var(--line);border-radius:8px;padding:9px 11px}.choices label:has(:checked){background:var(--mintbg);border-color:var(--mint)}.narrow{max-width:840px;margin:0 auto}.setup{max-width:640px}.note{font-size:13px;color:var(--muted)}.question h2{font-size:clamp(23px,3vw,31px);letter-spacing:-.035em;line-height:1.26;margin:18px 0}.tags{gap:7px}.badge{display:inline-flex;align-items:center;font:600 11px/1.35 Consolas,monospace;border-radius:5px;background:var(--raised);padding:4px 8px;color:var(--soft)}.badge.green,.found{background:var(--mintbg);color:var(--mint)}.badge.orange{background:var(--amberbg);color:var(--amber)}.badge.purple{background:var(--violetbg);color:var(--violet)}.missing{background:var(--badbg);color:var(--bad)}.question textarea{width:100%;min-height:155px;resize:vertical;line-height:1.55}.qtop{margin-bottom:14px}.qtop .bar{margin-top:8px}.feedback{border-top:1px solid var(--line);margin-top:23px;padding-top:18px}.compare{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 18px}.answer,.trap{padding:15px;border-radius:9px;background:var(--raised)}.answer p,.trap p{margin-top:6px;white-space:pre-wrap;overflow-wrap:anywhere}.answer.model{background:var(--mintbg)}.feedback h3,.trap h3,.answer h3{font-size:16px}.trap{background:var(--amberbg);margin:16px 0}.trap h3{color:var(--amber)}.grades{margin-top:10px}.grades button[aria-pressed=true]{outline:2px solid var(--mint)}.actions{margin:18px 0 0;justify-content:space-between}.flash{display:grid;text-align:left;align-content:center;gap:18px;width:100%;min-height:275px;border:1px solid var(--line);border-radius:14px;padding:clamp(20px,5vw,44px);background:var(--panel)}.flash.flipped{background:var(--mintbg)}.flash strong{font-size:clamp(21px,3vw,29px);line-height:1.35;letter-spacing:-.5px}.flash.flipped strong{font-size:21px}.flash .label{color:var(--muted)}.flash .tag{margin-top:10px}.flash.flipped{animation:turn .26s ease-out}@keyframes turn{from{transform:perspective(1000px) rotateY(-14deg);opacity:.6}to{transform:none;opacity:1}}.banklist{display:grid;gap:9px}.bankitem{display:flex;width:100%;align-items:center;padding:16px;gap:14px;text-align:left}.bankitem strong{display:block;font-size:16px;margin-top:6px}.num{min-width:32px;color:var(--muted);font-size:15px}.empty{padding:36px;text-align:center}.empty p{margin:8px 0 18px}.empty .btn{margin:auto}.summarygrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:22px 0}.summarygrid div{text-align:center;border:1px solid var(--line);border-radius:10px;padding:14px}.summarygrid b{font-size:26px;display:block}.safe{color:var(--mint)}.warn{color:var(--bad)}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);border-radius:10px;font-size:14px;padding:10px 16px;z-index:4;box-shadow:var(--shadow);max-width:90vw}.notice{padding:10px;background:var(--amberbg);color:var(--amber);text-align:center}dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:16px;width:min(430px,92vw);padding:24px}dialog::backdrop{background:#080d0acd}dialog p{margin:13px 0 22px;color:var(--soft)}.skip{position:fixed;left:8px;top:-70px;z-index:5;background:var(--panel);color:var(--text);padding:10px}.skip:focus{top:6px}
+@media(min-width:1400px){.intro{margin-top:42px}.hero{min-height:288px}}
+@media(max-width:940px){.mastrow{gap:18px}.overview{grid-template-columns:minmax(0,1.5fr) minmax(245px,1fr)}.progressbox{padding:20px}.ring{width:90px}.units{grid-template-columns:repeat(3,minmax(0,1fr))}.nav button{padding:8px 9px}.hero{padding:24px}.shortcut{padding:16px}.hero canvas{width:43%}}
+@media(max-width:710px){.mastrow{flex-wrap:wrap;gap:0;padding-top:12px}.brand{font-size:24px}.tools{order:1}.nav{order:2;flex-basis:100%;justify-content:space-between;padding:10px 0}.nav button{font-size:13px;padding:7px 10px}.overview{grid-template-columns:1fr}.hero{min-height:230px}.progressbox{padding:18px}.progressbody{justify-content:flex-start;margin:13px 0}.legend{max-width:none}.ring{width:77px}.ring strong{font-size:23px}.shortcuts{gap:10px}.shortcut{align-items:flex-start;flex-wrap:wrap;position:relative}.shortcut .jump{position:absolute;right:12px;top:16px}.shortcut>span:nth-child(2){width:100%}.shortcut strong{font-size:16px}.tileicon{width:36px;height:36px;border-radius:9px}.tileicon .icon{width:22px;height:22px}.units{grid-template-columns:repeat(2,minmax(0,1fr))}.intro{margin:23px 0 18px}.sect{margin-top:23px}.compare{grid-template-columns:1fr}.panel,.question{padding:18px}.formrow{align-items:stretch}.formrow .field{margin:3px 0}.unit{padding:13px}.hero p{max-width:62%}.sect h2{font-size:21px}.summarygrid div{padding:8px}.foot{align-items:flex-start}.flash{min-height:290px}}
+@media(max-width:380px){.nav button{padding:6px}.hero canvas{opacity:.55}.grades{gap:6px}.hero h2{font-size:29px}.hero .label{font-size:10px}.shortcuts{grid-template-columns:1fr}.shortcut{flex-wrap:nowrap}.shortcut>span:nth-child(2){width:auto}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Ir al contenido</a>
+<header class="mast"><div class="shell mastrow">
+<button class="brand" data-go="panel" aria-label="Nexo, ir al panel"><svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="m3 11 15-8 15 8-15 8z" fill="currentColor"/><path d="m3 17 15 8 15-8M3 24l15 8 15-8" stroke="currentColor" stroke-width="3.3" stroke-linejoin="round"/></svg>Nexo</button>
+<nav class="nav" aria-label="Estudio"><button data-go="panel">Panel</button><button data-go="sim">Simulacro</button><button data-go="flash">Flashcards</button><button data-go="bank">Banco de preguntas</button></nav>
+<div class="tools"><span class="chip" id="streak"></span><button class="mini" id="theme"></button></div>
+</div></header>
+<div id="storageWarning" class="notice" role="alert" hidden></div>
+<div class="shell"><main id="main" tabindex="-1"></main>
+<footer class="foot"><span>Nexo · Negocios Tecnológicos · UADE</span><div class="pair"><button id="export">Exportar progreso</button><button id="import">Importar progreso</button><button id="reset">Resetear todo</button></div></footer></div>
+<input type="file" id="file" accept=".json,application/json" hidden>
+<div class="toast" id="toast" role="status" hidden></div>
+<dialog id="confirm"><h2 id="confirmTitle"></h2><p id="confirmText"></p><div class="actions"><button class="btn ghost" id="cancel">Cancelar</button><button class="btn primary" id="proceed">Confirmar</button></div></dialog>
+<noscript>Activá JavaScript para practicar y guardar tus respuestas.</noscript>
+<script>
+/* BANCO EDITABLE. Conservá los id existentes para mantener el progreso asociado.
+   Para agregar una pregunta, copiá un objeto y asignale un id nuevo. */
+const PREGUNTAS = [
+{
+  "id": 1,
+  "unidad": "I",
+  "tipo": "Caso",
+  "tema": "Valor para el negocio",
+  "pregunta": "El director quiere sumar IA porque la competencia ya la usa. ¿Qué decisión tomarías antes de invertir y cómo detectarías miopía tecnológica?",
+  "conceptosClave": ["problema de negocio", "línea de base", "indicador", "miopía tecnológica"],
+  "respuestaModelo": "Postergaría la compra hasta identificar el problema de negocio. Si se pierden ventas por faltantes, mediría la línea de base de cancelaciones y usaría ese indicador para comparar alternativas. Comprar IA por novedad es miopía tecnológica: compromete presupuesto sin demostrar qué resultado mejora.",
+  "trampaTipica": "Enumerar funciones de la herramienta sin explicar qué costo, ingreso o riesgo cambiaría.",
+  "dificultad": "Media"
+},
+{
+  "id": 2,
+  "unidad": "I",
+  "tipo": "Caso",
+  "tema": "CIO y Jefe de Sistemas",
+  "pregunta": "Un ERP funciona bien, pero el directorio debe elegir entre abrir un canal digital o renovar servidores. ¿Quién prepara esa decisión y qué cuatro responsabilidades ejerce?",
+  "conceptosClave": ["alinear", "priorizar", "comunicar", "gobernar"],
+  "respuestaModelo": "El CIO debe alinear cada inversión con la estrategia, priorizar por impacto y riesgo, comunicar el efecto sobre margen y servicio y gobernar datos, arquitectura y continuidad. El Jefe de Sistemas informa capacidad y disponibilidad y sostiene la operación. El directorio decide con evidencia del costo de postergar cada alternativa.",
+  "trampaTipica": "Confundir mantener el ERP disponible con decidir qué capacidad de negocio financiar.",
+  "dificultad": "Base"
+},
+{
+  "id": 3,
+  "unidad": "I",
+  "tipo": "Caso",
+  "tema": "Seis dimensiones",
+  "pregunta": "Una distribuidora vende repuestos a talleres, entrega en el día y cobra por transferencia. Analizá las seis dimensiones. ¿Qué podés afirmar sobre su rentabilidad?",
+  "conceptosClave": ["clientes", "necesidades", "productos", "habilidades", "competencia", "rentabilidad"],
+  "respuestaModelo": "Clientes: talleres. Necesidades: reponer piezas a tiempo. Productos: repuestos. Habilidades: logística rápida, a confirmar como capacidad repetible. Competencia: pregunta abierta, ¿a quién le comprarían si faltara la pieza? Rentabilidad: hay ingresos por venta, pero no hay evidencia del margen sin precios y costos de servir. La transferencia solo indica el medio de cobro.",
+  "trampaTipica": "Decir «sin evidencia» para el producto explícito o concluir que el negocio es rentable por cómo cobra.",
+  "dificultad": "Matadora"
+},
+{
+  "id": 4,
+  "unidad": "II",
+  "tipo": "Caso",
+  "tema": "Identidad y objetivos SMART",
+  "pregunta": "Una distribuidora promete confiabilidad pero premia pedidos imposibles de entregar. Conectá misión, visión, credo y un objetivo SMART en cascada para resolver el conflicto.",
+  "conceptosClave": ["misión", "visión", "credo", "objetivo", "plazo"],
+  "respuestaModelo": "Misión: abastecer a talleres que necesitan seguir operando. Visión: ser su proveedor más confiable. El credo de cumplir lo prometido obliga a rechazar fechas inviables. Objetivo: pasar de 85% a 95% de entregas en fecha en un plazo de doce meses, validando capacidad. Logística eleva la exactitud del stock y ventas verifica disponibilidad en cada pedido. Ambas áreas responden por la promesa.",
+  "trampaTipica": "Usar «ser líderes» como objetivo medible o premiar volumen aunque aumenten los incumplimientos.",
+  "dificultad": "Media"
+},
+{
+  "id": 5,
+  "unidad": "II",
+  "tipo": "Caso",
+  "tema": "Los dos ejes de un plan",
+  "pregunta": "TI fija la arquitectura de datos para los próximos cinco años en todas las sedes. Clasificá el plan por ambos ejes. ¿El alcance transversal lo vuelve corporativo?",
+  "conceptosClave": ["estratégico", "táctico", "operativo", "corporativo", "de negocios", "funcional"],
+  "respuestaModelo": "Es estratégico por el rumbo de largo plazo y funcional por definir una capacidad de TI. En el eje temporal, un plan táctico organiza la migración por etapas y uno operativo programa las cargas diarias. Por alcance, el corporativo define en qué negocios participar, el de negocios cómo competir y el funcional cómo contribuye cada área. Cubrir todas las sedes evita duplicaciones sin cambiar el objeto de la decisión.",
+  "trampaTipica": "Emparejar automáticamente estratégico con corporativo o clasificar por el cargo de quien firma.",
+  "dificultad": "Matadora"
+},
+{
+  "id": 6,
+  "unidad": "II",
+  "tipo": "Caso",
+  "tema": "Stakeholders y poder/interés",
+  "pregunta": "Finanzas puede vetar el portal pero sigue poco el proyecto. Ventas lo usará a diario sin aprobar el presupuesto. ¿Cómo gestionarías a ambos y qué harías en los otros cuadrantes?",
+  "conceptosClave": ["poder", "interés", "satisfecho", "informado", "gestión cercana", "monitorear"],
+  "respuestaModelo": "Poder es capacidad de condicionar la decisión e interés es cuánto importa el resultado. Mantendría satisfecho a Finanzas con costos y límites antes de cada hito. Mantendría informado al equipo de ventas y lo involucraría en pruebas para cuidar la adopción. Alto/alto requiere gestión cercana y bajo/bajo exige monitorear cambios. Revisaría el mapa si ventas puede bloquear el uso real.",
+  "trampaTipica": "Suponer que autoridad formal e interés son equivalentes o mandar el mismo informe a todos.",
+  "dificultad": "Media"
+},
+{
+  "id": 7,
+  "unidad": "II",
+  "tipo": "Caso",
+  "tema": "Cuatro filtros de viabilidad",
+  "pregunta": "El CFO aprobó el presupuesto de un servicio digital. ¿Qué cuatro filtros aplicarías antes de autorizarlo y qué duda resuelve cada uno?",
+  "conceptosClave": ["CFO", "CIO", "cumplimiento", "mercado"],
+  "respuestaModelo": "Exigiría cuatro validaciones. El CFO contrasta retorno y costo de oportunidad. El CIO examina compatibilidad, seguridad y alineación estratégica. Legal y Cumplimiento revisan contratos y permisos de uso de datos. Mercado valida demanda y disposición a pagar con clientes. Autorizaría la inversión al contar con evidencia en los cuatro frentes.",
+  "trampaTipica": "Dar por viable el proyecto porque tiene fondos o responder solo con las tres factibilidades del proyecto.",
+  "dificultad": "Matadora"
+},
+{
+  "id": 8,
+  "unidad": "III",
+  "tipo": "Caso",
+  "tema": "Diagnóstico y cruces FODA",
+  "pregunta": "Hay demanda digital creciente, presión de portales rivales, vendedores expertos y stock inexacto. Integrá PESTEL, Porter y análisis interno en un FODA. Proponé los cuatro cruces.",
+  "conceptosClave": ["PESTEL", "Porter", "interno", "FO", "FA", "DO", "DA"],
+  "respuestaModelo": "PESTEL sitúa el cambio social y tecnológico hacia pedidos digitales (O). Porter identifica la rivalidad de portales (A). El análisis interno aporta expertos (F) y stock inexacto (D). FO: ofrecer asesoría digital donde crece la demanda. FA: retener clientes con diagnóstico experto. DO: conciliar stock para vender en línea. DA: limitar el catálogo a existencias verificadas para evitar incumplir frente a rivales rápidos.",
+  "trampaTipica": "Llamar oportunidad a «crear una web», que es una acción, o listar factores sin cruzarlos.",
+  "dificultad": "Matadora"
+},
+{
+  "id": 9,
+  "unidad": "III",
+  "tipo": "Caso",
+  "tema": "Fuerza dominante de Porter",
+  "pregunta": "Tres cadenas concentran el 80% de las compras y exigen rebajas. Hay muchos rivales, un nuevo portal vende el mismo producto y los insumos se consiguen con facilidad. Elegí la fuerza dominante.",
+  "conceptosClave": ["poder de compradores", "margen", "rivalidad", "sustitutos"],
+  "respuestaModelo": "Priorizaría el poder de compradores: perder una cadena compromete volumen y le permite exigir descuentos que erosionan el margen. La rivalidad puede reforzar esa presión. El portal ya compite en el sector y los sustitutos resolverían la necesidad de otra manera. Contrastaría la amenaza de entrantes y el poder de proveedores antes de diversificar la cartera.",
+  "trampaTipica": "Elegir rivalidad por contar más competidores o llamar sustituto al mismo producto vendido en otro canal.",
+  "dificultad": "Matadora"
+},
+{
+  "id": 10,
+  "unidad": "III",
+  "tipo": "Caso",
+  "tema": "OfficeNet y las 4P",
+  "pregunta": "En el caso OfficeNet, ¿cómo sostendrías la promesa de entrega rápida con las 4P y qué inversión de TI priorizarías?",
+  "conceptosClave": ["producto", "precio", "plaza", "promoción", "inventario"],
+  "respuestaModelo": "Priorizaría integrar inventario, toma de pedidos y despacho. Producto combina insumos y servicio confiable. Precio debe cubrir el costo de esa rapidez. Plaza conecta el canal de pedido con la entrega y promoción comunica un plazo verificable. Mediría pedidos completos en fecha para defender la diferenciación sin perder margen.",
+  "trampaTipica": "Reducir el caso a publicidad en internet o prometer rapidez antes de asegurar disponibilidad.",
+  "dificultad": "Media"
+},
+{
+  "id": 11,
+  "unidad": "III",
+  "tipo": "Caso",
+  "tema": "Cinco ejes y matrices",
+  "pregunta": "Un gráfico precio–rapidez deja un espacio vacío. ¿Cómo usarías los cinco ejes, la matriz de competencia y la matriz de voluntad antes de entrar?",
+  "conceptosClave": ["clientes", "necesidades", "productos", "habilidades", "competencia", "atractivo", "voluntad"],
+  "respuestaModelo": "Definiría clientes, necesidades, productos, habilidades y competencia. La matriz de competencia compara ofertas en atributos valorados, como precio y rapidez. Un hueco es una hipótesis de demanda. La matriz de voluntad cruza atractivo del mercado con disposición a competir. Invertiría si hay demanda rentable, voluntad y capacidad para cumplir.",
+  "trampaTipica": "Tomar un cuadrante vacío como prueba de demanda o confundir voluntad con capacidad técnica.",
+  "dificultad": "Matadora"
+},
+{
+  "id": 12,
+  "unidad": "III",
+  "tipo": "Caso",
+  "tema": "Cultura organizacional",
+  "pregunta": "La empresa dice valorar la calidad, pero asciende a quienes despachan más aunque reciban reclamos. ¿Qué evidencia usarías para diagnosticar la cultura y qué cambiarías?",
+  "conceptosClave": ["incentivos", "conductas", "calidad", "reclamos"],
+  "respuestaModelo": "Observaría los incentivos y las conductas que reciben reconocimiento. Los ascensos revelan que se privilegia volumen sobre calidad. Condicionaría el premio a pedidos entregados sin defectos y seguiría reclamos por cada cien pedidos. Así el incentivo protege la recompra y reduce retrabajo.",
+  "trampaTipica": "Describir la cultura copiando los valores publicados sin contrastarlos con decisiones reales.",
+  "dificultad": "Base"
+},
+{
+  "id": 13,
+  "unidad": "IV",
+  "tipo": "Caso",
+  "tema": "Poder, autoridad y liderazgo",
+  "pregunta": "La gerente firma el presupuesto, un analista controla el único dato crítico y una operaria consigue que sus pares prueben el cambio. ¿Qué demuestra cada hecho?",
+  "conceptosClave": ["autoridad", "poder", "liderazgo", "adhesión"],
+  "respuestaModelo": "La firma demuestra autoridad formal. El control del dato confiere poder al analista porque otros dependen de él. La operaria ejerce liderazgo si consigue adhesión voluntaria. Involucraría a los tres para obtener recursos, información y adopción, respectivamente.",
+  "trampaTipica": "Concluir que la gerente lidera solo por su cargo o que el analista tiene autoridad presupuestaria.",
+  "dificultad": "Base"
+},
+{
+  "id": 14,
+  "unidad": "IV",
+  "tipo": "Caso",
+  "tema": "Dirigir + liderar",
+  "pregunta": "Ventas y depósito aceptaron el proyecto pero se culpan entre sí por las demoras. Aplicá «dirigir + liderar» y los cuatro criterios de alineación.",
+  "conceptosClave": ["objetivo compartido", "roles claros", "reglas explícitas", "reconocimiento"],
+  "respuestaModelo": "Al dirigir fijaría un objetivo compartido de entrega en fecha, roles claros para confirmar y despachar y reglas explícitas para escalar faltantes. Al liderar escucharía el conflicto y acordaría reconocimiento por pedidos cumplidos entre ambas áreas. Revisaría el indicador en conjunto para que el éxito de una dependa del resultado para el cliente.",
+  "trampaTipica": "Limitarse a motivar o a repartir tareas mientras los premios siguen enfrentando a las áreas.",
+  "dificultad": "Media"
+},
+{
+  "id": 15,
+  "unidad": "IV",
+  "tipo": "Caso",
+  "tema": "Seguidor eficaz",
+  "pregunta": "Tu responsable pide lanzar el lunes y detectás que el stock del piloto está desactualizado. ¿Qué haría un seguidor eficaz antes y después de la decisión?",
+  "conceptosClave": ["objetivo", "evidencia", "alternativas", "seguimiento"],
+  "respuestaModelo": "Recuperaría el objetivo de vender con disponibilidad confiable. Avisaría temprano con evidencia de discrepancias y ofrecería alternativas: conciliar antes de salir o limitar el catálogo. Aclararía quién decide y haría seguimiento de lo acordado. Así la dirección puede elegir conociendo el riesgo comercial.",
+  "trampaTipica": "Obedecer en silencio, esconder el problema o cambiar unilateralmente la fecha.",
+  "dificultad": "Media"
+},
+{
+  "id": 16,
+  "unidad": "V",
+  "tipo": "Caso",
+  "tema": "Estrategias genéricas",
+  "pregunta": "Tres empresas compiten por costos, diferenciación por calidad y enfoque en un nicho. ¿Por qué el mismo presupuesto de TI debería financiar prioridades distintas?",
+  "conceptosClave": ["costos", "calidad", "nicho", "indicador"],
+  "respuestaModelo": "Para costos automatizaría cargas repetidas y usaría costo por pedido como indicador. Para calidad implementaría trazabilidad y mediría devoluciones por defecto. En un nicho adaptaría el flujo a requisitos del segmento y mediría retención allí. La tecnología debe reforzar el motivo por el que ese cliente elige la oferta.",
+  "trampaTipica": "Confundir liderazgo en costos con bajar precios sin reducir el costo de servir.",
+  "dificultad": "Base"
+},
+{
+  "id": 17,
+  "unidad": "V",
+  "tipo": "Caso",
+  "tema": "Cadena de valor y Zara",
+  "pregunta": "Nombrá las cinco actividades primarias y las cuatro de apoyo. Si Zara detecta tendencias a tiempo pero las prendas llegan tarde a tienda, ¿qué eslabón investigarías primero?",
+  "conceptosClave": ["logística de entrada", "operaciones", "logística de salida", "marketing y ventas", "servicio posventa", "infraestructura", "recursos humanos", "desarrollo tecnológico", "abastecimiento"],
+  "respuestaModelo": "Primarias: logística de entrada, operaciones, logística de salida, marketing y ventas y servicio posventa. Apoyo: infraestructura, recursos humanos, desarrollo tecnológico y abastecimiento. Investigaría logística de salida: mediría el tiempo desde prenda lista hasta llegada a tienda. Si allí se pierde la ventana de demanda, priorizaría reposición y distribución para vender en temporada.",
+  "trampaTipica": "Elegir desarrollo tecnológico porque el proyecto es de TI o confundir compras con recepción de insumos.",
+  "dificultad": "Matadora"
+},
+{
+  "id": 18,
+  "unidad": "V",
+  "tipo": "Caso",
+  "tema": "Cinco fallas de ejecución",
+  "pregunta": "Se aprobó la estrategia omnicanal y el software está instalado, pero ventas promete stock inexistente. Diagnosticá los cinco pilares del fracaso y elegí una primera acción.",
+  "conceptosClave": ["estructura", "procesos", "personas", "deuda técnica", "cultura"],
+  "respuestaModelo": "Revisaría estructura (dueño entre áreas), procesos (cuándo se reserva), personas (capacitación y comisiones), sistemas (deuda técnica que demora actualizaciones) y cultura (premiar promesas sin validar). Primero reconstruiría un pedido fallido con ventas y depósito para ubicar la ruptura. Corregir ese punto reduce cancelaciones evitables.",
+  "trampaTipica": "Atribuir toda falla a falta de capacitación o comprar otro sistema sin reconstruir el flujo.",
+  "dificultad": "Matadora"
+},
+{
+  "id": 19,
+  "unidad": "V",
+  "tipo": "Caso",
+  "tema": "Adidas y contratación de TI",
+  "pregunta": "Aplicación del caso Adidas IT Sourcing: suponé que un proveedor cobra menos por operar infraestructura y también pide controlar los datos de demanda. ¿Qué delegarías y bajo qué condiciones?",
+  "conceptosClave": ["infraestructura", "datos", "capacidad interna", "nivel de servicio"],
+  "respuestaModelo": "Delegaría infraestructura estándar si el costo total y el nivel de servicio convienen. Retendría gobierno de datos y capacidad interna para interpretar demanda y decidir surtido. Exigiría acceso, portabilidad y una salida probada. Así se captura eficiencia sin perder autonomía sobre una capacidad competitiva.",
+  "trampaTipica": "Elegir al proveedor solo por tarifa o suponer que tercerizar ejecución transfiere la responsabilidad por el negocio.",
+  "dificultad": "Media"
+},
+{
+  "id": 20,
+  "unidad": "VI",
+  "tipo": "Caso",
+  "tema": "Síntoma y causa raíz",
+  "pregunta": "Aumentan los reclamos y el gerente pide rediseñar el portal. ¿Qué distinguirías antes de convertir el pedido en un proyecto?",
+  "conceptosClave": ["síntoma", "causa raíz", "hipótesis", "evidencia"],
+  "respuestaModelo": "El síntoma es el aumento de reclamos. Formularía la hipótesis de que se confirman pedidos ya agotados y buscaría evidencia comparando hora de venta, reserva y actualización. Si se verifica esa causa raíz, corregiría la reserva compartida para reducir cancelaciones. Un rediseño visual por sí solo dejaría intacto el mecanismo.",
+  "trampaTipica": "Presentar como causa demostrada lo que apenas es una hipótesis o confundir el pedido del gerente con el problema.",
+  "dificultad": "Media"
+},
+{
+  "id": 21,
+  "unidad": "VI",
+  "tipo": "Caso",
+  "tema": "Estrella del Norte y alcance",
+  "pregunta": "El piloto busca reducir cancelaciones en un depósito. Durante el desarrollo se pide sumar facturación nacional. Definí la Estrella del Norte y resolvé el pedido.",
+  "conceptosClave": ["cancelaciones", "alcance", "fuera", "scope creep"],
+  "respuestaModelo": "La Estrella del Norte será la tasa de cancelaciones por faltante sobre pedidos confirmados del piloto. Dentro del alcance quedan consulta y reserva de stock en un depósito. Facturación nacional queda fuera. Para evitar scope creep estimaría su impacto y pediría una decisión explícita sobre plazo, costo y objetivo antes de modificar el compromiso.",
+  "trampaTipica": "Llamar Estrella del Norte a «instalar el sistema» o aceptar el agregado porque parece pequeño.",
+  "dificultad": "Media"
+},
+{
+  "id": 22,
+  "unidad": "VI",
+  "tipo": "Caso",
+  "tema": "Tres factibilidades",
+  "pregunta": "La demo funciona y el proyecto tiene presupuesto. ¿Qué pruebas exigirías para decidir si es técnica, económica y operativamente factible?",
+  "conceptosClave": ["técnica", "económica", "operativa", "adopción"],
+  "respuestaModelo": "Técnica: probaría la integración bajo carga con datos representativos. Económica: compararía beneficios incrementales y costos totales frente a mantener el proceso vigente. Operativa: verificaría responsables, capacitación e incentivos con usuarios reales en un piloto. Sin adopción no se materializa el ahorro aunque la integración funcione.",
+  "trampaTipica": "Confundir presupuesto aprobado con retorno positivo o una demo exitosa con adopción operativa.",
+  "dificultad": "Matadora"
+},
+{
+  "id": 23,
+  "unidad": "VI",
+  "tipo": "Caso",
+  "tema": "Estrategia y backlog",
+  "pregunta": "El backlog prioriza cambiar colores mientras el negocio pierde pedidos por doble venta. Trazá una cadena verificable desde la estrategia hasta la aceptación y la medición.",
+  "conceptosClave": ["objetivo", "KPI", "historia", "criterio de aceptación"],
+  "respuestaModelo": "Objetivo: sostener la promesa de entrega. KPI: tasa de cancelaciones por faltante. Priorizaría la historia «como vendedor quiero reservar stock al confirmar para evitar la doble venta». Criterio de aceptación: dos pedidos simultáneos por la última unidad producen una sola confirmación. Tras liberar, compararía el KPI con su base para comprobar valor.",
+  "trampaTipica": "Equiparar historia terminada con beneficio realizado o priorizar por preferencia estética sin vínculo estratégico.",
+  "dificultad": "Matadora"
+},
+{
+  "id": 24,
+  "unidad": "VII",
+  "tipo": "Caso",
+  "tema": "Build vs. Buy",
+  "pregunta": "Un SaaS cubre la operación estándar pero exige adaptar tu proceso diferencial. ¿Cómo decidirías entre construir, comprar o combinar ambos?",
+  "conceptosClave": ["ajuste funcional", "TCO", "escalabilidad", "vendor lock-in"],
+  "respuestaModelo": "Compararía ajuste funcional en el proceso crítico, TCO del ciclo completo, escalabilidad frente a picos y vendor lock-in al migrar datos o reglas. Compraría lo estándar y construiría el diferencial si su valor supera integración y mantenimiento. Validaría interoperabilidad y salida antes de contratar para proteger margen y autonomía.",
+  "trampaTipica": "Comparar solo licencia contra programación inicial u otorgar igual peso a funciones accesorias y diferenciales.",
+  "dificultad": "Matadora"
+},
+{
+  "id": 25,
+  "unidad": "VII",
+  "tipo": "Caso",
+  "tema": "Cascada y Scrum",
+  "pregunta": "Hay reglas contables estables y una experiencia de compra todavía incierta. ¿Cómo asignarías cascada y Scrum a esos dos frentes y por qué?",
+  "conceptosClave": ["cascada", "Scrum", "incremento", "feedback"],
+  "respuestaModelo": "Usaría cascada para el componente estable si se pueden fijar requisitos, pruebas e hitos de aprobación. Para la experiencia incierta usaría Scrum: cada sprint entrega un incremento y recoge feedback de usuarios para reordenar el backlog. Acordaría interfaces e integración frecuente para reducir retrabajo entre frentes.",
+  "trampaTipica": "Definir ágil como ausencia de planificación o afirmar que una norma obliga por sí misma a usar cascada.",
+  "dificultad": "Media"
+},
+{
+  "id": 26,
+  "unidad": "VII",
+  "tipo": "Caso",
+  "tema": "Puesta en producción",
+  "pregunta": "Vas a reemplazar la liquidación de sueldos. Compará Big Bang, piloto y paralelo. ¿Qué salida elegirías cuando un error puede afectar a todo el personal?",
+  "conceptosClave": ["Big Bang", "piloto", "paralelo", "conciliar"],
+  "respuestaModelo": "Big Bang cambia a todos a la vez y concentra el riesgo. Un piloto limita la exposición a un grupo. Elegiría paralelo o dual run para calcular con ambos sistemas y conciliar diferencias antes de pagar por un único circuito autorizado. Empezaría con un grupo representativo y retiraría el anterior tras cumplir tolerancias acordadas.",
+  "trampaTipica": "Confundir piloto con paralelo o ejecutar dos pagos reales por calcular dos veces.",
+  "dificultad": "Matadora"
+},
+{
+  "id": 27,
+  "unidad": "VII",
+  "tipo": "Caso",
+  "tema": "Cambio y matriz RACI",
+  "pregunta": "La integración de pedidos está lista pero nadie se hace cargo de las excepciones. Asigná R, A, C e I para aprobar el procedimiento y explicá cómo sostener la adopción.",
+  "conceptosClave": ["responsable", "accountable", "consultado", "informado", "adopción"],
+  "respuestaModelo": "R, responsable de elaborar y probar el procedimiento: analista de operaciones. A, accountable con autoridad final: jefa de operaciones, una sola para esa decisión. Ventas es consultado antes de aprobar y soporte es informado para atender incidentes. Para lograr adopción, ensayaría excepciones con usuarios, habilitaría ayuda y mediría uso real.",
+  "trampaTipica": "Poner dos A para repartir responsabilidad o creer que enviar un correo completa la gestión del cambio.",
+  "dificultad": "Media"
+},
+{
+  "id": 28,
+  "unidad": "VII",
+  "tipo": "Caso",
+  "tema": "Riesgos y Plan B",
+  "pregunta": "En una escala de 1 a 5, una falla de stock tiene P=4 e I=5 y una demora visual P=5 e I=2. Priorizá y definí mitigación, disparador y Plan B.",
+  "conceptosClave": ["20", "10", "mitigación", "kill switch", "conciliar"],
+  "respuestaModelo": "Los puntajes P × I son 20 y 10. Priorizaría la falla de stock. Como mitigación probaría reservas concurrentes antes del lanzamiento. Si se confirma una doble venta, operaciones activa el kill switch de confirmación automática, pasa a reserva manual, informa a clientes y manda conciliar pedidos antes de reactivar. Así se limita la pérdida y se mantiene servicio.",
+  "trampaTipica": "Dar prioridad solo por probabilidad o llamar Plan B a una prueba preventiva sin disparador ni responsable.",
+  "dificultad": "Matadora"
+},
+{
+  "id": 29,
+  "unidad": "VII",
+  "tipo": "Caso",
+  "tema": "KPIs y OKRs",
+  "pregunta": "El portal ya está en producción. Diferenciá KPI y OKR y proponé una revisión que permita decidir si corresponde ampliar el despliegue.",
+  "conceptosClave": ["KPI", "objetivo", "resultado clave", "línea de base"],
+  "respuestaModelo": "KPI: proporción semanal de entregas a tiempo. En el OKR, el objetivo es recuperar confiabilidad y un resultado clave es pasar del 86% al 95% en un trimestre. Compararía con la línea de base en pedidos equivalentes y revisaría reclamos y costo por pedido. Ampliaría si la mejora se sostiene sin deteriorar esos controles.",
+  "trampaTipica": "Presentar cantidad de pantallas liberadas como prueba de valor o usar «mejorar mucho» como resultado clave.",
+  "dificultad": "Base"
+},
+{
+  "id": 30,
+  "unidad": "VII",
+  "tipo": "Caso",
+  "tema": "Samsung y cambio cultural",
+  "pregunta": "Aplicá el giro de Samsung de cantidad a calidad a una implementación hipotética: el tablero nuevo muestra defectos pero la planta sigue premiando volumen. ¿Qué cambiarías y cómo comprobarías el efecto?",
+  "conceptosClave": ["calidad", "incentivos", "defectos", "devoluciones"],
+  "respuestaModelo": "Alinearía incentivos y decisiones de supervisión con la calidad: habilitaría detener un lote defectuoso, capacitaría a los equipos y reconocería detecciones tempranas. Compararía defectos por lote y devoluciones por unidad con la base previa. El tablero crea valor cuando cambia qué sale al cliente y protege la confianza en la marca.",
+  "trampaTipica": "Confundir la instalación del tablero con un cambio cultural o generalizar a partir de una semana de menor producción.",
+  "dificultad": "Matadora"
+},
+{
+  "id": 31,
+  "unidad": "I",
+  "tipo": "Definición",
+  "tema": "Miopía tecnológica",
+  "pregunta": "¿Qué es la miopía tecnológica? ¿Con qué pregunta la detectaría un CIO?",
+  "conceptosClave": ["herramienta", "problema de negocio", "resultado"],
+  "respuestaModelo": "Es elegir una herramienta por su novedad sin identificar el problema de negocio que resolvería. El CIO preguntaría qué resultado debería cambiar y cómo se comprobaría la mejora antes de invertir.",
+  "trampaTipica": "Definirla como tener equipos viejos. Una empresa puede comprar la última tecnología y seguir siendo miope.",
+  "dificultad": "Base"
+},
+{
+  "id": 32,
+  "unidad": "I",
+  "tipo": "Definición",
+  "tema": "Necesidades y productos",
+  "pregunta": "Definí necesidad y producto como dimensiones del negocio. ¿Por qué conviene analizarlas por separado?",
+  "conceptosClave": ["necesidad", "producto", "alternativas"],
+  "respuestaModelo": "La necesidad es el problema que el cliente busca resolver. El producto es la oferta concreta con que la empresa lo atiende. Separarlos permite reconocer alternativas que satisfacen la misma necesidad con otro producto.",
+  "trampaTipica": "Nombrar el artículo vendido como si fuera la necesidad del cliente.",
+  "dificultad": "Media"
+},
+{
+  "id": 33,
+  "unidad": "II",
+  "tipo": "Definición",
+  "tema": "Misión, visión y credo",
+  "pregunta": "Definí misión, visión y credo. ¿Cuál guía una decisión cuando entran en conflicto dos prioridades?",
+  "conceptosClave": ["misión", "visión", "credo", "criterio"],
+  "respuestaModelo": "La misión expresa a quién sirve hoy la organización y para qué existe. La visión describe la posición futura que busca. El credo fija un criterio de conducta para decidir, por ejemplo, qué promesa al cliente sostener aun cuando implique resignar una venta.",
+  "trampaTipica": "Presentar la visión como meta con fecha o reducir el credo a una frase publicitaria.",
+  "dificultad": "Base"
+},
+{
+  "id": 34,
+  "unidad": "II",
+  "tipo": "Definición",
+  "tema": "Horizonte y alcance",
+  "pregunta": "¿Qué pregunta responde cada eje de clasificación de planes? Definí las tres categorías de alcance.",
+  "conceptosClave": ["horizonte", "corporativo", "de negocios", "funcional"],
+  "respuestaModelo": "El horizonte distingue rumbo de largo plazo, coordinación de mediano plazo y ejecución de corto plazo. El alcance clasifica el objeto de la decisión. El plan corporativo decide en qué negocios participar, el de negocios cómo competir y el funcional cómo contribuye un área. Una decisión de TI puede ser estratégica y funcional a la vez.",
+  "trampaTipica": "Usar la palabra «estratégico» para contestar tanto horizonte como alcance.",
+  "dificultad": "Media"
+},
+{
+  "id": 35,
+  "unidad": "III",
+  "tipo": "Definición",
+  "tema": "Fortaleza y oportunidad",
+  "pregunta": "¿Qué distingue una fortaleza de una oportunidad en el FODA y para qué sirve el cruce FO?",
+  "conceptosClave": ["interna", "externa", "FO"],
+  "respuestaModelo": "Una fortaleza es una condición interna favorable que la empresa puede movilizar. Una oportunidad es una condición externa favorable que puede aprovechar. El cruce FO selecciona una acción en la que esa capacidad interna permite capturar valor de la oportunidad.",
+  "trampaTipica": "Tomar una acción que la empresa planea realizar como evidencia de una oportunidad externa.",
+  "dificultad": "Base"
+},
+{
+  "id": 36,
+  "unidad": "III",
+  "tipo": "Definición",
+  "tema": "Rival y sustituto",
+  "pregunta": "En las cinco fuerzas de Porter, ¿qué distingue a un rival de un sustituto y cómo afecta cada uno al margen?",
+  "conceptosClave": ["rival", "sustituto", "necesidad", "precio"],
+  "respuestaModelo": "Un rival disputa clientes dentro del mismo sector y puede presionar el margen con descuentos o mayor servicio. Un sustituto resuelve la misma necesidad de otra manera. Su relación entre precio y desempeño limita cuánto puede cobrar el sector.",
+  "trampaTipica": "Clasificar un competidor que vende el mismo producto en línea como sustituto solo por el canal.",
+  "dificultad": "Media"
+},
+{
+  "id": 37,
+  "unidad": "IV",
+  "tipo": "Definición",
+  "tema": "Poder, autoridad y liderazgo",
+  "pregunta": "Definí poder, autoridad y liderazgo. ¿Cuál de los tres requiere evidencia de adhesión voluntaria?",
+  "conceptosClave": ["poder", "autoridad", "liderazgo", "adhesión voluntaria"],
+  "respuestaModelo": "El poder es la capacidad de influir en una conducta por controlar recursos o información. La autoridad es la facultad formal de decidir por el cargo. El liderazgo se reconoce en la adhesión voluntaria a un rumbo y ayuda a movilizar al equipo cuando una orden sola resulta insuficiente.",
+  "trampaTipica": "Usar el organigrama como prueba de liderazgo.",
+  "dificultad": "Base"
+},
+{
+  "id": 38,
+  "unidad": "IV",
+  "tipo": "Definición",
+  "tema": "Seguidor eficaz",
+  "pregunta": "¿Qué caracteriza al seguidor eficaz cuando detecta un riesgo en una orden recibida?",
+  "conceptosClave": ["objetivo", "evidencia", "alternativas"],
+  "respuestaModelo": "Entiende el objetivo, comunica a tiempo el riesgo con evidencia y propone alternativas a quien decide. Después ejecuta la decisión acordada y da seguimiento al resultado. Así contribuye con criterio propio y permite corregir antes de comprometer al cliente.",
+  "trampaTipica": "Entender «buen subordinado» como obediencia silenciosa.",
+  "dificultad": "Media"
+},
+{
+  "id": 39,
+  "unidad": "V",
+  "tipo": "Definición",
+  "tema": "Actividades primarias y de apoyo",
+  "pregunta": "En la cadena de valor, ¿qué distingue una actividad primaria de una de apoyo? Diferenciá logística de entrada y abastecimiento.",
+  "conceptosClave": ["primarias", "apoyo", "logística de entrada", "abastecimiento"],
+  "respuestaModelo": "Las actividades primarias intervienen en crear, entregar, vender y atender la oferta. Las de apoyo sostienen ese trabajo. La logística de entrada recibe y almacena insumos. Abastecimiento selecciona proveedores y negocia la compra. Distinguirlos permite actuar sobre la causa de un sobrecosto.",
+  "trampaTipica": "Identificar como primaria toda actividad importante para la empresa.",
+  "dificultad": "Base"
+},
+{
+  "id": 40,
+  "unidad": "V",
+  "tipo": "Definición",
+  "tema": "Estrategias genéricas",
+  "pregunta": "Definí liderazgo en costos, diferenciación y enfoque. ¿Qué criterio distingue el enfoque de las otras dos estrategias?",
+  "conceptosClave": ["costos", "diferenciación", "enfoque", "segmento"],
+  "respuestaModelo": "El liderazgo en costos busca una estructura de costos ventajosa. La diferenciación ofrece un atributo por el que el cliente está dispuesto a elegir o pagar más. El enfoque delimita un segmento y busca allí ventaja en costo o en diferenciación. La elección orienta qué capacidad financiar.",
+  "trampaTipica": "Suponer que cobrar barato demuestra una ventaja de costos.",
+  "dificultad": "Media"
+},
+{
+  "id": 41,
+  "unidad": "VI",
+  "tipo": "Definición",
+  "tema": "Alcance y scope creep",
+  "pregunta": "¿Qué es la línea de base del alcance? ¿Cuándo un pedido nuevo se convierte en scope creep?",
+  "conceptosClave": ["alcance", "entregables", "scope creep", "aprobación"],
+  "respuestaModelo": "La línea de base del alcance fija entregables y límites acordados. Hay scope creep cuando se incorpora trabajo adicional sin evaluar su impacto ni obtener aprobación del cambio. Explicitar qué queda afuera protege presupuesto, fecha y beneficio esperado.",
+  "trampaTipica": "Llamar scope creep a cualquier cambio, incluso a uno evaluado y aprobado.",
+  "dificultad": "Base"
+},
+{
+  "id": 42,
+  "unidad": "VI",
+  "tipo": "Definición",
+  "tema": "Síntoma y causa raíz",
+  "pregunta": "Definí síntoma y causa raíz. ¿Qué evidencia pedirías antes de dar una causa por confirmada?",
+  "conceptosClave": ["síntoma", "causa raíz", "evidencia"],
+  "respuestaModelo": "El síntoma es la manifestación observable del deterioro. La causa raíz es el mecanismo que lo origina. Pediría evidencia del proceso que conecte ambos y contrastaría explicaciones alternativas. Eso permite invertir en una intervención que evite la repetición.",
+  "trampaTipica": "Tratar la primera explicación plausible como causa demostrada.",
+  "dificultad": "Media"
+},
+{
+  "id": 43,
+  "unidad": "VII",
+  "tipo": "Definición",
+  "tema": "R y A en RACI",
+  "pregunta": "¿Qué diferencia existe entre R y A en la matriz RACI? ¿Por qué conviene identificar un solo A por decisión?",
+  "conceptosClave": ["ejecuta", "autoridad final", "rinde cuentas"],
+  "respuestaModelo": "R ejecuta la tarea. A tiene autoridad final, aprueba el resultado y rinde cuentas por él. Un solo A por decisión aclara quién resuelve un desacuerdo y evita que dos áreas den por aprobada una entrega con criterios distintos.",
+  "trampaTipica": "Traducir ambas letras como «responsable» y omitir quién aprueba.",
+  "dificultad": "Base"
+},
+{
+  "id": 44,
+  "unidad": "VII",
+  "tipo": "Definición",
+  "tema": "Piloto y paralelo",
+  "pregunta": "Definí piloto y ejecución en paralelo. ¿Se pueden combinar en una puesta en producción?",
+  "conceptosClave": ["piloto", "paralelo", "grupo", "comparar"],
+  "respuestaModelo": "El piloto limita la implantación inicial a un grupo. El paralelo mantiene los sistemas anterior y nuevo procesando las mismas entradas para comparar resultados. Se pueden combinar al operar ambos en una sucursal antes de escalar. Así se acota la exposición y se comprueba la exactitud.",
+  "trampaTipica": "Suponer que hacer un piloto exige apagar el sistema anterior.",
+  "dificultad": "Media"
+},
+{
+  "id": 45,
+  "unidad": "III",
+  "tipo": "Caso",
+  "tema": "Nortec · presión competitiva",
+  "pregunta": "En el simulacro de Nortec, dos rivales digitales entregan en 24 horas y Nortec demora de 3 a 5 días. ¿Qué fuerza de Porter evidencia esa comparación y qué dato pedirías para decidir si es la dominante?",
+  "conceptosClave": ["rivalidad", "plazo de entrega", "margen"],
+  "respuestaModelo": "La comparación evidencia rivalidad: empresas del mismo sector compiten por los mismos talleres con distinto plazo de entrega. Revisaría pedidos perdidos por demora y descuentos necesarios para retenerlos. Contrastaría su efecto sobre el margen con el de los proveedores antes de declarar dominante esa fuerza.",
+  "trampaTipica": "Llamar sustitutos a los portales o concluir que la rivalidad domina solo porque conocemos los plazos.",
+  "dificultad": "Matadora"
+},
+{
+  "id": 46,
+  "unidad": "IV",
+  "tipo": "Caso",
+  "tema": "Nortec · adopción del canal digital",
+  "pregunta": "En Nortec, los seis vendedores cobran comisión y dos amenazan con irse si deben usar la app. Como gerente, ¿qué acordarías con ellos antes de lanzar el piloto?",
+  "conceptosClave": ["comisión", "piloto", "adopción"],
+  "respuestaModelo": "Acordaría cómo atribuir la comisión cuando el vendedor asesora y el taller termina el pedido en línea. Invitaría a vendedores a probar ese recorrido en el piloto y revisaría uso y ventas por canal. La decisión protege el incentivo a asesorar y permite comprobar la adopción antes de extender la app.",
+  "trampaTipica": "Atribuir el rechazo a falta de capacitación cuando la regla de remuneración está en juego.",
+  "dificultad": "Matadora"
+},
+{
+  "id": 47,
+  "unidad": "VII",
+  "tipo": "Caso",
+  "tema": "KPMG · piloto y ejecución paralela",
+  "pregunta": "En el TP de KPMG se propone probar el servicio con cinco clientes y mantener la revisión profesional mientras se compara la detección de errores. ¿Qué riesgo atiende cada decisión?",
+  "conceptosClave": ["piloto", "paralelo", "dictamen"],
+  "respuestaModelo": "El piloto con cinco clientes limita la exposición y permite observar si incorporan el servicio. El paralelo compara los hallazgos del sistema con la revisión profesional antes de usarlos en un dictamen. La primera decisión contiene el alcance del cambio y la segunda protege la calidad de la evidencia.",
+  "trampaTipica": "Afirmar que obtener cinco clientes piloto demuestra que la detección es confiable.",
+  "dificultad": "Matadora"
+},
+{
+  "id": 48,
+  "unidad": "VII",
+  "tipo": "Caso",
+  "tema": "KPMG · decisión de escalar",
+  "pregunta": "En el TP de KPMG, el criterio para escalar exige cero errores materiales sin detectar y que cuatro de cinco clientes piloto pasen a contrato recurrente. Suponé que contratan cuatro y se detecta una omisión material. ¿Escalarías?",
+  "conceptosClave": ["calidad", "umbral", "revisión"],
+  "respuestaModelo": "Postergaría la expansión. Se alcanzó el umbral comercial, pero falló el de calidad. Mantendría la revisión profesional, investigaría la omisión y exigiría nueva evidencia de detección antes de escalar. El ingreso recurrente depende de conservar la confianza en el dictamen.",
+  "trampaTipica": "Promediar las dos métricas y aprobar por buen desempeño comercial aunque falle un requisito crítico.",
+  "dificultad": "Matadora"
+},
+{
+  "id": 49,
+  "unidad": "III",
+  "tipo": "Caso",
+  "caso": "sur",
+  "tema": "Presión sobre el margen",
+  "pregunta": "¿Qué fuerza de Porter tiene la evidencia más directa de presión sobre el margen de Sur Envases?",
+  "conceptosClave": ["poder de compradores", "descuento", "margen"],
+  "respuestaModelo": "Predomina el poder de compradores. Dos cadenas concentran el 70% de la facturación y condicionan la renovación a un descuento del 8%. Esa concentración les permite trasladar parte del margen a su favor. Diversificaría la cartera para moderar la dependencia.",
+  "trampaTipica": "Elegir rivalidad sin identificar a un competidor en el texto.",
+  "dificultad": "Matadora"
+},
+{
+  "id": 50,
+  "unidad": "I",
+  "tipo": "Caso",
+  "caso": "sur",
+  "tema": "Rentabilidad y evidencia",
+  "pregunta": "¿Qué podés afirmar de la rentabilidad de Sur Envases con los datos del texto? ¿Qué pedirías para decidir sobre el descuento?",
+  "conceptosClave": ["ingresos", "costos", "margen"],
+  "respuestaModelo": "Los ingresos provienen de vender envases. Cobrar a 30 días afecta la caja. Para aceptar el descuento compararía el precio neto con los costos de producir y servir a las cadenas y estimaría el margen resultante. El enunciado no permite afirmar que sea positivo.",
+  "trampaTipica": "Tomar la concentración de facturación como prueba de rentabilidad.",
+  "dificultad": "Media"
+},
+{
+  "id": 51,
+  "unidad": "VI",
+  "tipo": "Caso",
+  "caso": "sur",
+  "tema": "Causa y prueba",
+  "pregunta": "¿Alcanza la demora de actualización para afirmar que explica los 12 reclamos? Proponé una prueba.",
+  "conceptosClave": ["hipótesis", "reserva", "reclamos"],
+  "respuestaModelo": "Es una hipótesis. Seguiría los pedidos con reclamos desde la consulta hasta la reserva y compararía la disponibilidad publicada con el stock físico en ese momento. Si la divergencia explica el faltante, probaría una reserva compartida antes de rediseñar el catálogo.",
+  "trampaTipica": "Dar por demostrada la causa solo porque dos hechos coinciden en el tiempo.",
+  "dificultad": "Matadora"
+},
+{
+  "id": 52,
+  "unidad": "VII",
+  "tipo": "Caso",
+  "caso": "sur",
+  "tema": "Despliegue y criterio de avance",
+  "pregunta": "Si la intervención mejora la reserva de stock, ¿cómo la pondrías en producción y con qué indicador decidirías ampliarla?",
+  "conceptosClave": ["piloto", "pedidos", "faltantes"],
+  "respuestaModelo": "Elegiría un piloto en un depósito. Mediría la proporción de pedidos confirmados con faltantes antes y después, para pedidos comparables. Extendería la solución si la proporción baja de forma sostenida y el control no retrasa las confirmaciones. El total de reclamos de toda la empresa no alcanza para medir ese piloto.",
+  "trampaTipica": "Comparar los 12 reclamos de toda la empresa con el número de un solo depósito sin ajustar volumen y período.",
+  "dificultad": "Matadora"
+}
+];
+const CASOS = {
+  sur: {
+    nombre: "Sur Envases",
+    texto: "Sur Envases vende envases a comercios y opera dos depósitos. Dos cadenas concentran el 70% de la facturación, pagan a 30 días y exigen un descuento del 8% para renovar. El catálogo se actualiza al cierre de la jornada. El mes pasado se recibieron 12 reclamos por pedidos confirmados con faltantes. La gerencia evalúa integrar las reservas de stock."
+  }
+};
+function lecturaCaso(q){
+  if(!q.caso)return "";
+  const caso=CASOS[q.caso];
+  return '<aside class="answer" style="margin:14px 0"><h3>'+esc(caso.nombre)+' · Caso de práctica</h3><p>'+esc(caso.texto)+'</p></aside>';
+}
+const UNIDADES = {I:"Visión de negocios", II:"Administración estratégica", III:"Diagnóstico y posición", IV:"Liderazgo y equipos", V:"Estrategia de sistemas", VI:"Definición del proyecto", VII:"Implementación y cambio"};
+const ESTADOS = {mal:"Mal (repasar)", medio:"Más o menos", bien:"La rompí"};
+const KEY = "nexo-uade-estudio-v1";
+const $ = id => document.getElementById(id);
+const POR_ID = new Map(PREGUNTAS.map(q=>[q.id,q]));
+const unidades = Object.keys(UNIDADES);
+const iconPaths = {
+  fire:'<path d="M13 2c1 5-3 6-2 10 2-1 3-3 3-5 4 3 6 6 5 10a7 7 0 0 1-14-1c0-4 3-6 4-9 0 3 1 4 2 4-1-4 1-6 2-9Z"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
+  moon:'<path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/>',
+  arrow:'<path d="M4 12h15m-6-6 6 6-6 6"/>', rise:'<path d="M6 18 18 6M7 6h11v11"/>',
+  cards:'<path d="m4 16-2-9 12-3 1 3"/><rect x="7" y="9" width="15" height="11" rx="2"/><path d="M11 13h7m-7 3h4"/>',
+  target:'<circle cx="11" cy="13" r="8"/><circle cx="11" cy="13" r="4"/><path d="m11 13 9-10m-1 1v4h-4"/>',
+  book:'<path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1Zm9 1v14"/>',
+  stack:'<path d="m3 7 9-5 9 5-9 5Zm0 5 9 5 9-5M3 17l9 5 9-5"/>',
+  clock:'<circle cx="12" cy="13" r="8"/><path d="M12 9v5l3 2M10 2h4m-2 0v3"/>',
+  check:'<path d="m4 12 5 5L20 6"/>', flip:'<path d="M4 9a8 8 0 0 1 14-3l2 3m0-5v5h-5M20 15a8 8 0 0 1-14 3l-2-3m0 5v-5h5"/>',
+  chart:'<path d="M4 19h16M6 15v-4m6 4V6m6 9V9"/>', pen:'<path d="m4 20 5-1L20 8l-4-4L5 15Zm10-14 4 4"/>'
+};
+const icon = k=>'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">'+iconPaths[k]+'</svg>';
+const esc = s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const blank = ()=>({version:1,theme:"dark",records:{},days:[],session:null});
+const has = (o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+const object = o=>o!==null && typeof o==="object" && !Array.isArray(o);
+function requireValid(ok){if(!ok)throw Error("Formato de progreso inválido");}
+function validate(data){
+  requireValid(object(data)&&data.version===1&&["dark","light"].includes(data.theme)&&object(data.records)&&Array.isArray(data.days));
+  const result=blank(); result.theme=data.theme;
+  for(const [id,r] of Object.entries(data.records)){
+    requireValid(POR_ID.has(Number(id))&&String(Number(id))===id&&object(r)&&typeof r.answer==="string"&&(r.grade===null||has(ESTADOS,r.grade)));
+    result.records[id]={answer:r.answer,grade:r.grade};
+  }
+  result.days=[...new Set(data.days)].sort();
+  for(const d of result.days){
+    requireValid(typeof d==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(d));
+    requireValid(new Date(d+"T12:00:00Z").toISOString().slice(0,10)===d);
+  }
+  if(data.session!==null){
+    const s=data.session;
+    requireValid(object(s)&&Array.isArray(s.ids)&&s.ids.length>0&&new Set(s.ids).size===s.ids.length&&s.ids.every(id=>POR_ID.has(id)));
+    requireValid(Number.isInteger(s.pos)&&s.pos>=0&&s.pos<s.ids.length&&["active","done"].includes(s.phase)&&typeof s.timed==="boolean"&&Number.isSafeInteger(s.ms)&&s.ms>=0&&object(s.entries));
+    const entries={};
+    for(const id of s.ids){
+      const e=s.entries[id];
+      requireValid(object(e)&&typeof e.answer==="string"&&typeof e.revealed==="boolean"&&(e.grade===null||has(ESTADOS,e.grade))&&(e.grade===null||e.revealed));
+      entries[id]={answer:e.answer,revealed:e.revealed,grade:e.grade};
+    }
+    requireValid(s.phase!=="done"||s.ids.every(id=>entries[id].grade));
+    result.session={ids:[...s.ids],pos:s.pos,phase:s.phase,timed:s.timed,ms:s.ms,entries};
+  }
+  return result;
+}
+let state=blank(), loadFailed=false;
+try{const saved=localStorage.getItem(KEY);if(saved!==null)state=validate(JSON.parse(saved));}catch{loadFailed=true;}
+function warn(message){$("storageWarning").textContent=message;$("storageWarning").hidden=false;}
+if(loadFailed)warn("No se pudo leer el progreso local. Podés seguir practicando e importar una copia.");
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));$("storageWarning").hidden=true;}catch{warn("El navegador no pudo guardar los cambios. Exportá tu progreso antes de cerrar.");}}
+const record=id=>state.records[id]||{answer:"",grade:null};
+function dayKey(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");}
+function markDay(){const today=dayKey(new Date());if(!state.days.includes(today))state.days.push(today);}
+function streak(){
+  const d=new Date(),days=new Set(state.days);let n=0;
+  if(!days.has(dayKey(d)))d.setDate(d.getDate()-1);
+  while(days.has(dayKey(d))){n++;d.setDate(d.getDate()-1);}
+  return n;
+}
+let screen="panel", setup=false, started=null, single=null, selectedUnit="", bankType="", filter="", flashUnit="", flashIndex=0, flipped=false, toastTimer;
+function toast(msg){$("toast").textContent=msg;$("toast").hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").hidden=true,3500);}
+function header(){document.documentElement.dataset.theme=state.theme;
+  $("theme").innerHTML=icon(state.theme==="dark"?"sun":"moon");$("theme").title=$("theme").ariaLabel="Cambiar a modo "+(state.theme==="dark"?"claro":"oscuro");
+  const n=streak();$("streak").innerHTML=icon("fire")+n+(n===1?" día":" días");$("streak").title="Racha de días consecutivos con al menos una autocalificación";
+  document.querySelectorAll("nav [data-go]").forEach(b=>{const active=b.dataset.go===(screen==="single"?"bank":screen);b.classList.toggle("active",active);if(active)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});
+}
+function intro(title,subtitle){return '<div class="intro"><div class="crumb"><b>UADE</b><i></i>Negocios Tecnológicos</div><h1>'+title+'</h1><p>'+subtitle+'</p></div>';}
+function count(group,g){return group.filter(q=>record(q.id).grade===g).length;}
+function bar(percent){return '<div class="bar"><i style="width:'+percent+'%"></i></div>';}
+function unitOptions(v){return '<option value="">Todas las unidades</option>'+unidades.map(u=>'<option value="'+u+'" '+(u===v?"selected":"")+'>Unidad '+u+' · '+UNIDADES[u]+'</option>').join("");}
+function unitFilter(id,v){return '<label class="field">Unidad<select id="'+id+'">'+unitOptions(v)+'</select></label>';}
+function typeFilter(id, value) {
+  const options = ["", "Definición", "Caso"].map(tipo =>
+    '<option value="'+tipo+'" '+(tipo===value?"selected":"")+'>'+(tipo || "Definición y caso")+'</option>'
+  );
+  return '<label class="field">Tipo de pregunta<select id="'+id+'">'+options.join("")+'</select></label>';
+}
+function tags(q){return '<div class="tags"><span class="badge green">Unidad '+esc(q.unidad)+'</span><span class="badge">'+esc(q.tipo)+'</span><span class="badge '+({Base:"",Media:"orange",Matadora:"purple"}[q.dificultad])+'">'+esc(q.dificultad)+'</span></div>';}
+function panel(){
+  const total=PREGUNTAS.length,good=count(PREGUNTAS,"bien"),review=count(PREGUNTAS,"mal")+count(PREGUNTAS,"medio"),pc=Math.round(100*good/total);
+  const resume=state.session?.phase==="active";
+  const legend=(name,color,n)=>'<div><i class="dot" style="background:var(--'+color+')"></i>'+name+'<b>'+n+'</b></div>';
+  const tile=(target,style,glyph,title,desc)=>'<button class="shortcut" data-go="'+target+'"><span class="tileicon '+style+'">'+icon(glyph)+'</span><span><strong>'+title+'</strong><small>'+desc+'</small></span><span class="jump">'+icon("rise")+'</span></button>';
+  return intro("Panel de estudio","Prepará tu final teórico de Negocios Tecnológicos.")+
+    '<div class="overview"><section class="hero"><canvas id="art" aria-hidden="true"></canvas><div class="label"><i class="signal"></i>Práctica intensiva</div><h2>Simulacro de final</h2><p>Practicá definiciones y resolvé consignas de caso con los datos del enunciado.</p><button class="btn primary" data-go="sim">'+(resume?"Continuar simulacro":"Iniciar simulacro")+icon("arrow")+'</button></section>'+
+    '<section class="panel progressbox"><div class="hrow spread"><h2>Tu progreso</h2><span class="tag">'+icon("chart")+'</span></div><div class="progressbody"><div class="ring" style="--pct:'+pc+'%"><div><strong>'+pc+'%</strong><small>dominado</small></div></div><div class="legend">'+legend("Dominadas","mint",good)+legend("Para repasar","amber",review)+legend("Pendientes","muted",total-good-review)+'</div></div><div class="progressfoot">'+icon("book")+total+' preguntas en '+unidades.length+' unidades</div></section></div>'+
+    '<div class="sect"><h2>Repaso rápido</h2></div><div class="shortcuts">'+tile("flash","purple","cards","Flashcards","Repasá conceptos, tarjeta por tarjeta.")+tile("weak","orange","target","Mis debilidades",review?review+' preguntas para volver a practicar.':"Volvé a las preguntas que te costaron.")+'</div>'+
+    '<div class="sect"><h2>Progreso por unidad</h2><button class="link" data-go="bank">Ver banco '+icon("arrow")+'</button></div><div class="units">'+unidades.map(u=>{const bank=PREGUNTAS.filter(q=>q.unidad===u),p=Math.round(100*count(bank,"bien")/bank.length)||0;
+    return '<button class="unit" data-unit="'+u+'"><span class="unithead">'+icon("book")+'UNIDAD '+u+'</span><strong>'+UNIDADES[u]+'</strong>'+bar(p)+'<span class="unitlevel">'+p+'% dominado · '+bank.length+' preguntas</span></button>';}).join("")+'</div>';
+}
+/* Ilustración isométrica del simulacro, dibujada localmente para funcionar offline. */
+function drawArt(){
+  const canvas=$("art");if(!canvas)return;const ctx=canvas.getContext("2d");if(!ctx)return;
+  const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
+  const dpr=Math.min(2,window.devicePixelRatio||1);canvas.width=w*dpr;canvas.height=h*dpr;ctx.scale(dpr,dpr);
+  const glow=ctx.createRadialGradient(.55*w,.52*h,4,.55*w,.52*h,.64*w);glow.addColorStop(0,"#345a40");glow.addColorStop(1,"#192d21");ctx.fillStyle=glow;ctx.fillRect(0,0,w,h);
+  ctx.fillStyle="#72977b66";for(let x=5;x<w;x+=13)for(let y=5;y<h;y+=13)ctx.fillRect(x,y,1,1);
+  const s=Math.min(w/245,h/229);ctx.translate(w*.51,h*.49);ctx.scale(s,s);
+  function line(points,color,width=1,fill=null){ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));if(fill){ctx.closePath();ctx.fillStyle=fill;ctx.fill();}ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();}
+  function plane(x,y,z){return [(x-y)*.9,(x+y)*.45+z];}
+  const seg=(a,b,z,color,width)=>line([plane(...a,z),plane(...b,z)],color,width);
+  for(const [z,face,edge] of [[43,"#213e2c","#4f805a"],[26,"#294e36","#74ad80"],[8,"#335d40","#91cba0"],[-12,"#a6dab0","#c7f2ce"]]){
+    const corners=[[-40,-53],[40,-53],[40,53],[-40,53]];
+    line([plane(-40,53,z),plane(40,53,z),plane(40,53,z+6),plane(-40,53,z+6)],edge,1,"#34573c");
+    line([plane(40,53,z),plane(40,-53,z),plane(40,-53,z+6),plane(40,53,z+6)],edge,1,"#243e2c");
+    line(corners.map(p=>plane(...p,z)),edge,1.4,face);
+    if(z===-12){seg([-28,-39],[0,-39],z,"#497955",2.5);seg([-28,-32],[14,-32],z,"#729c79",1.7);
+      for(let i=0;i<4;i++){let y=-15+i*13;line([plane(-28,y,z),plane(-23,y,z),plane(-23,y+5,z),plane(-28,y+5,z),plane(-28,y,z)],"#547b59",1);seg([-16,y+3],[i===3?5:25,y+3],z,"#5d8564",1.8);}
+    }
+  }
+  for(const [x,y] of [[-77,-56],[79,48],[52,-71]]){line([[x-3,y],[x+3,y]],"#a6c9ac");line([[x,y-3],[x,y+3]],"#a6c9ac");}
+}
+window.addEventListener("resize",drawArt);
+const alias={
+  "alinear":["alineación","alinea"],"priorizar":["priorización","prioriza"],"comunicar":["comunicación","comunica"],"gobernar":["gobierno","gobierna","gobernanza"],
+  "productos":["producto"],"clientes":["cliente"],"necesidades":["necesidad"],"habilidades":["habilidad"],"estratégico":["estratégica"],"táctico":["táctica"],"operativo":["operativa"],"corporativo":["corporativa"],
+  "poder de compradores":["poder de los compradores","poder de negociación de los clientes"],"gestión cercana":["gestionar de cerca"],"monitorear":["monitoreo"],"satisfecho":["satisfecha"],"informado":["informada"],
+  "logística de entrada":["logística interna"],"logística de salida":["logística externa"],"servicio posventa":["posventa","postventa"],"abastecimiento":["compras"],"infraestructura":["infraestructura empresarial"],"paralelo":["dual run"],"feedback":["retroalimentación"],
+  "TCO":["costo total de propiedad"],"vendor lock-in":["dependencia del proveedor","cautividad del proveedor"],"accountable":["responsable final","rinde cuentas"],"KPI":["indicador clave"],"línea de base":["línea base"],"scope creep":["ampliación descontrolada del alcance"]
+};
+function normalized(text){return " "+text.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim()+" ";}
+function detection(q,answer){
+  const normalizedAnswer=normalized(answer);
+  return q.conceptosClave.map(concept=>({concept,found:[concept,...(alias[concept]||[])].some(term=>normalizedAnswer.includes(normalized(term)))}));
+}
+const btn=(action,label,primary=false)=>'<button class="btn '+(primary?"primary":"ghost")+'" data-action="'+action+'">'+label+'</button>';
+function config(){return intro("Configurar simulacro","Elegí cuánto querés practicar y cómo recorrer las preguntas.")+
+  '<form class="panel setup" id="config"><h2>Tu sesión</h2><fieldset class="choices"><legend>Cantidad de preguntas</legend>'+[10,20,30].map(n=>'<label><input type="radio" name="size" value="'+n+'" '+(n===10?"checked":"")+'>'+n+'</label>').join("")+'</fieldset>'+unitFilter("simUnit","")+typeFilter("simType","")+
+  '<label class="field">Orden<select name="order"><option value="mix">Preguntas mezcladas</option><option value="unit">Agrupadas por unidad</option></select></label>'+
+  '<label class="pair"><input type="checkbox" name="timer"> Usar cronómetro</label><p class="note" id="available" aria-live="polite"></p><div class="actions">'+btn("start","Empezar simulacro "+icon("arrow"),true)+(state.session?.phase==="active"?btn("resume","Volver al simulacro"):"")+'</div></form><section class="panel setup" style="margin-top:16px"><h2>Caso integrado · Sur Envases</h2><p class="sub">Leé un enunciado y respondé cuatro consignas sobre la misma empresa. Podés consultar el texto en cada pregunta.</p><div class="actions">'+btn("studyCase","Practicar el caso completo")+'</div></section>';}
+function pool(unidad, tipo=""){return PREGUNTAS.filter(q=>(!unidad||q.unidad===unidad)&&(!tipo||q.tipo===tipo));}
+function capacity(){const form=$("config");if(!form)return;const n=Number(form.elements.size.value),available=pool($("simUnit").value,$("simType").value).length;
+  $("available").textContent="Esta sesión incluye "+Math.min(n,available)+" preguntas sin repetir"+(n>available?" (todas las disponibles en la selección).":".");}
+function shuffle(array){const result=[...array];for(let i=result.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[result[i],result[j]]=[result[j],result[i]];}return result;}
+function selectQuestions(candidates, size) {
+  const shuffled = shuffle(candidates);
+  const formats = [...new Set(shuffled.map(q=>q.tipo))];
+  const firstOfEach = formats.map(tipo=>shuffled.find(q=>q.tipo===tipo));
+  const rest = shuffled.filter(q=>!firstOfEach.includes(q));
+  return shuffle([...firstOfEach,...rest].slice(0,size));
+}
+function start(){
+  const f=$("config"),u=$("simUnit").value,n=Number(f.elements.size.value),timed=f.elements.timer.checked;
+  const qs=selectQuestions(pool(u,$("simType").value),n);if(f.elements.order.value==="unit")qs.sort((a,b)=>unidades.indexOf(a.unidad)-unidades.indexOf(b.unidad));
+  launchSession(qs,timed);
+}
+function launchSession(qs,timed){
+  const create=()=>{const ids=qs.map(q=>q.id);state.session={ids,pos:0,phase:"active",timed,ms:0,entries:Object.fromEntries(ids.map(id=>[id,{answer:"",revealed:false,grade:null}]))};setup=false;save();render(true);};
+  if(state.session?.phase==="active")ask("¿Reemplazar el simulacro?","Tus respuestas y calificaciones quedan en el banco. La nueva sesión reemplaza el recorrido actual.",create);else create();
+}
+function elapsed(ms){const sec=Math.floor(ms/1000);return [Math.floor(sec/3600),Math.floor(sec/60)%60,sec%60].map(n=>String(n).padStart(2,"0")).join(":");}
+function pause(){if(started!==null&&state.session){state.session.ms+=Math.max(0,Math.round(performance.now()-started));started=null;save();}}
+function ticking(){return screen==="sim"&&!setup&&state.session?.phase==="active"&&state.session.timed&&!document.hidden;}
+function runClock(){if(ticking()&&started===null)started=performance.now();}
+function clockText(){return elapsed((state.session?.ms||0)+(started===null?0:performance.now()-started));}
+let ticks=0;
+setInterval(()=>{if(started===null)return;if($("clock"))$("clock").textContent=clockText();if(++ticks%5===0){pause();runClock();}},1000);
+document.addEventListener("visibilitychange",()=>document.hidden?pause():runClock());
+window.addEventListener("pagehide",pause);window.addEventListener("pageshow",runClock);
+function feedback(q,e){
+  const found=detection(q,e.answer),hits=found.filter(v=>v.found).length;
+  return '<section class="feedback" id="feedback" tabindex="-1"><h3>Compará las respuestas</h3><div class="compare"><div class="answer"><h3>Tu respuesta</h3><p>'+esc(e.answer||"Sin respuesta escrita.")+'</p></div><div class="answer model"><h3>Respuesta modelo</h3><p>'+esc(q.respuestaModelo)+'</p></div></div>'+
+  '<h3>Conceptos clave · '+hits+'/'+found.length+'</h3><p class="note">Coincidencias de texto orientativas. Revisá si tu definición es precisa o si tu argumento se apoya en datos del caso.</p><div class="tags" style="margin-top:9px">'+found.map(({concept,found})=>'<span class="badge '+(found?"found":"missing")+'" aria-label="'+(found?"Detectado: ":"Faltó: ")+esc(concept)+'">'+(found?"✓ ":"× ")+esc(concept)+'</span>').join("")+'</div><div class="trap"><h3>Trampa típica</h3><p>'+esc(q.trampaTipica)+'</p></div>'+gradeButtons(e.grade)+'</section>';
+}
+function gradeButtons(grade){return '<h3>¿Cómo te fue?</h3><div class="grades">'+Object.entries(ESTADOS).map(([v,label])=>'<button class="btn ghost" data-grade="'+v+'" aria-pressed="'+(grade===v)+'">'+(grade===v?"✓ ":"")+label+'</button>').join("")+'</div>';}
+function current(){if(screen==="single")return single;const s=state.session;return {id:s.ids[s.pos],entry:s.entries[s.ids[s.pos]]};}
+function exercise(isSingle){
+  const {id,entry}=current(),q=POR_ID.get(id),s=state.session;
+  return '<div class="narrow">'+intro(isSingle?"Práctica por pregunta":"Simulacro de final",q.tipo==="Definición"?"Definí el concepto y explicá el rasgo que permite reconocerlo.":"Citá un dato del caso, aplicá el concepto y explicá su efecto en el negocio.")+
+  (isSingle?'':'<div class="qtop"><div class="hrow spread"><span class="tag">Pregunta '+(s.pos+1)+' de '+s.ids.length+'</span>'+(s.timed?'<span class="tag" title="Tiempo de práctica activa">'+icon("clock")+'<span id="clock">'+clockText()+'</span></span>':'')+'</div>'+bar(100*Object.values(s.entries).filter(e=>e.grade).length/s.ids.length)+'</div>')+
+  '<article class="question">'+tags(q)+lecturaCaso(q)+'<p class="smallcap" style="color:var(--muted);margin-top:20px">'+esc(q.tema)+'</p><h2>'+esc(q.pregunta)+'</h2>'+
+  (!entry.revealed?'<label class="field">Tu respuesta<textarea id="draft" placeholder="Escribí tu respuesta a la consigna…">'+esc(entry.answer)+'</textarea></label>'+btn("reveal","Evaluar / Ver respuesta",true):feedback(q,entry))+
+  '</article><div class="actions">'+(isSingle?btn("backBank","Volver al banco"):btn("configure","Configurar otra sesión"))+
+  (isSingle||!entry.grade?"":btn("next",s.pos===s.ids.length-1?"Ver resultado":"Siguiente pregunta "+icon("arrow"),true))+'</div></div>';
+}
+function finishView(){
+  const s=state.session,grades=Object.values(s.entries).map(e=>e.grade);
+  return '<div class="narrow">'+intro("Simulacro completado","Tu autocalificación ya está guardada en el banco.")+'<section class="panel"><div class="label safe">'+icon("check")+'Sesión finalizada</div><h2 style="margin-top:12px">'+s.ids.length+' preguntas desarrolladas</h2>'+(s.timed?'<p class="note">Tiempo de práctica · '+elapsed(s.ms)+'</p>':'')+'<div class="summarygrid">'+Object.entries(ESTADOS).map(([g,t])=>'<div><b>'+grades.filter(x=>x===g).length+'</b>'+t+'</div>').join("")+'</div><div class="actions"><button class="btn ghost" data-go="weak">Repasar debilidades</button>'+btn("configure","Nuevo simulacro",true)+'</div></section></div>';
+}
+function bank(){
+ const list=pool(selectedUnit,bankType).filter(q=>{const g=record(q.id).grade;return !filter||(filter==="weak"?g==="mal"||g==="medio":filter==="pending"?!g:g===filter);});
+ return intro("Banco de preguntas","Elegí una consigna o concentrá la práctica en las que necesitás repasar.")+
+ '<div class="formrow">'+unitFilter("bankUnit",selectedUnit)+typeFilter("bankType",bankType)+'<label class="field">Estado<select id="statusFilter">'+Object.entries({"":"Todos los estados",weak:"Mis debilidades",mal:"Mal (repasar)",medio:"Más o menos",bien:"Dominada",pending:"Pendiente"}).map(([v,n])=>'<option value="'+v+'" '+(v===filter?"selected":"")+'>'+n+'</option>').join("")+'</select></label></div><div class="sect"><h2>'+list.length+(list.length===1?" pregunta":" preguntas")+'</h2></div>'+
+ (list.length?'<div class="banklist">'+list.map(q=>'<button class="bankitem" data-q="'+q.id+'"><span class="num">'+String(q.id).padStart(2,"0")+'</span><span>'+tags(q)+'<strong>'+esc(q.tema)+'</strong><span class="note">'+esc(q.pregunta)+'</span><br><span class="tag">'+(ESTADOS[record(q.id).grade]||"Pendiente")+'</span></span><span class="jump">'+icon("arrow")+'</span></button>').join("")+'</div>':
+ '<div class="panel empty"><h3>No hay preguntas con esta selección</h3><p class="sub">'+(filter==="weak"?"Acá aparecerán las preguntas que marques como «Mal (repasar)» o «Más o menos».":"Probá otra unidad o cambiá el estado.")+'</p>'+btn("clear","Mostrar todas las preguntas")+'</div>');
+}
+function flash(){const deck=pool(flashUnit),q=deck[flashIndex];
+ return '<div class="narrow">'+intro("Flashcards","Intentá responder en voz alta antes de dar vuelta la tarjeta.")+unitFilter("flashUnit",flashUnit)+
+ lecturaCaso(q)+'<div class="hrow spread qtop">'+tags(q)+'<span class="tag">'+(flashIndex+1)+' / '+deck.length+'</span></div><button class="flash '+(flipped?"flipped":"")+'" data-action="flip" aria-pressed="'+flipped+'"><span class="label">'+icon(flipped?"check":"cards")+(flipped?"Respuesta modelo":esc(q.tema))+'</span><strong>'+esc(flipped?q.respuestaModelo:q.pregunta)+'</strong><span class="tag">'+icon("flip")+(flipped?"Volver a la pregunta":"Dar vuelta la tarjeta")+'</span></button>'+
+ (flipped?'<div class="panel" style="margin-top:12px">'+gradeButtons(record(q.id).grade)+'</div>':'')+
+ '<div class="actions">'+btn("prevFlash","← Anterior")+btn("nextFlash","Siguiente "+icon("arrow"))+'</div></div>';
+}
+function render(top=false){
+  pause();header();let html;
+  switch(screen){
+    case "sim":html=setup||!state.session?config():state.session.phase==="done"?finishView():exercise(false);break;
+    case "single":html=exercise(true);break;
+    case "flash":html=flash();break;
+    case "bank":html=bank();break;
+    default:html=panel();
+  }
+  $("main").innerHTML=html;
+  if($("config"))capacity();
+  if(screen==="panel")drawArt();
+  if(top){$("main").focus({preventScroll:true});window.scrollTo(0,0);}
+  runClock();
+}
+function go(dest){
+  pause();if(dest==="weak"||dest==="bank")bankType="";if(dest==="weak"){selectedUnit="";filter="weak";dest="bank";}else if(dest==="bank"){selectedUnit="";filter="";}
+  if(dest==="sim")setup=false;screen=dest;render(true);
+}
+function grade(g){
+  markDay();
+  if(screen==="flash"){const q=pool(flashUnit)[flashIndex];state.records[q.id]={...record(q.id),grade:g};}
+  else{const {id,entry}=current();entry.grade=g;state.records[id]={answer:entry.answer,grade:g};}
+  save();render();toast("Autocalificación guardada.");
+  const next=document.querySelector('[data-action="next"],[data-action="nextFlash"],[data-action="backBank"]');next?.focus({preventScroll:true});
+}
+function reveal(){const {id,entry}=current();entry.revealed=true;state.records[id]={...record(id),answer:entry.answer};save();render();$("feedback").focus();}
+function next(){const s=state.session;if(!s.entries[s.ids[s.pos]].grade)return;pause();
+  if(s.pos===s.ids.length-1)s.phase="done";else s.pos++;save();render(true);}
+const actions={
+ start,studyCase:()=>launchSession(PREGUNTAS.filter(q=>q.caso==="sur"),$("config").elements.timer.checked),resume:()=>{setup=false;render(true);},configure:()=>{setup=true;render(true);},reveal,next,
+ backBank:()=>{screen="bank";render(true);},clear:()=>go("bank"),
+ flip:()=>{flipped=!flipped;render();document.querySelector(".flash").focus({preventScroll:true});},
+ prevFlash:()=>moveFlash(-1),nextFlash:()=>moveFlash(1)
+};
+function moveFlash(d){const n=pool(flashUnit).length;flashIndex=(flashIndex+d+n)%n;flipped=false;render();document.querySelector(".flash").focus({preventScroll:true});}
+document.addEventListener("click",ev=>{
+  const b=ev.target.closest("button");if(!b)return;const d=b.dataset;
+  if(d.go){go(d.go);return;}if(d.unit){bankType="";selectedUnit=d.unit;filter="";screen="bank";render(true);return;}
+  if(d.q){const id=Number(d.q),r=record(id);single={id,entry:{answer:r.answer,grade:null,revealed:false}};screen="single";render(true);return;}
+  if(d.grade){grade(d.grade);return;}if(d.action&&has(actions,d.action)){ev.preventDefault();actions[d.action]();}
+});
+document.addEventListener("submit",ev=>{if(ev.target.id==="config"){ev.preventDefault();start();}});
+document.addEventListener("input",ev=>{if(ev.target.id==="draft"){const {id,entry}=current();entry.answer=ev.target.value;state.records[id]={...record(id),answer:entry.answer};save();}});
+document.addEventListener("change",ev=>{const t=ev.target;
+  if(t.closest("#config")){capacity();return;}
+  if(t.id==="bankType")bankType=t.value;else if(t.id==="bankUnit")selectedUnit=t.value;else if(t.id==="statusFilter")filter=t.value;
+  else if(t.id==="flashUnit"){flashUnit=t.value;flashIndex=0;flipped=false;}else return;
+  render();$(t.id)?.focus({preventScroll:true});
+});
+$("theme").onclick=()=>{state.theme=state.theme==="dark"?"light":"dark";save();header();};
+let confirmAction=null;
+function ask(title,message,action){$("confirmTitle").textContent=title;$("confirmText").textContent=message;confirmAction=action;$("confirm").showModal();$("cancel").focus();}
+$("confirm").setAttribute("aria-labelledby","confirmTitle");$("confirm").setAttribute("aria-describedby","confirmText");
+$("confirm").addEventListener("close",()=>{if(!$("confirm").open)confirmAction=null;});
+$("cancel").onclick=()=>$("confirm").close();
+$("proceed").onclick=()=>{const action=confirmAction;$("confirm").close();if(action)action();};
+function replaceState(data){pause();state=data;single=null;setup=false;flashIndex=0;flipped=false;flashUnit="";selectedUnit="";bankType="";filter="";screen="panel";save();render(true);}
+$("reset").onclick=()=>ask("¿Resetear todo el progreso?","Se borrarán las respuestas, las calificaciones, la racha y el simulacro de este navegador. Podés exportar una copia antes de continuar.",()=>{replaceState(blank());toast("Progreso reiniciado.");});
+$("export").onclick=()=>{pause();const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download="nexo-progreso-"+dayKey(new Date())+".json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);runClock();toast("Exportación preparada.");};
+$("import").onclick=()=>$("file").click();
+$("file").onchange=async ev=>{const file=ev.target.files[0];ev.target.value="";if(!file)return;
+  try{const data=validate(JSON.parse(await file.text()));ask("¿Importar este progreso?","La copia reemplazará el progreso guardado en este navegador.",()=>{replaceState(data);toast("Progreso importado.");});}
+  catch{toast("No se pudo importar. Elegí un JSON de progreso válido de Nexo.");}
+};
+render();
+</script>
+</body>
+</html>
